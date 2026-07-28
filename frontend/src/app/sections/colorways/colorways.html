@@ -1,0 +1,67 @@
+<section id="namche" class="section colorways">
+  <div class="section-head" appReveal>
+    <span class="eyebrow"><span class="dash"></span>Materials &amp; colourways</span>
+    <h2>Acclimatize here. Five finishes, one woven by hand.</h2>
+    <p>This is where the spec sheet actually starts — and where you can reserve a finish. Reservations are stored, not billed.</p>
+  </div>
+
+  @if (loading()) {
+    <p class="mono state-note">Loading colourways…</p>
+  } @else if (loadError()) {
+    <p class="mono state-note">Couldn't reach the HIMAL API — is the backend running?</p>
+  } @else {
+    <div class="swatch-strip" appReveal>
+      @for (colorway of colorways(); track colorway.id) {
+        <div class="swatch">
+          <div class="swatch-color" [attr.style]="'background:' + colorway.hex"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">{{ colorway.name }}</div>
+            <div class="swatch-hex mono">{{ colorway.hex }}</div>
+            <div class="swatch-story">{{ colorway.story }}</div>
+            <div class="swatch-footer">
+              <span class="count-tag mono">{{ countFor(colorway.id) }} reserved</span>
+              @if (selectedId() !== colorway.id) {
+                <button type="button" class="link-btn" (click)="openReserve(colorway)">Reserve this colour</button>
+              }
+            </div>
+
+            @if (selectedId() === colorway.id) {
+              @if (reservedName()) {
+                <p class="success-text">Reserved — we'll email you when {{ reservedName() }} ships.</p>
+                <button type="button" class="link-btn" (click)="closeReserve()">Close</button>
+              } @else {
+                <form class="swatch-form" [formGroup]="form" (ngSubmit)="submit()">
+                  <label class="field-label" [for]="colorway.id + '-name'">Name</label>
+                  <input
+                    [id]="colorway.id + '-name'"
+                    type="text"
+                    formControlName="name"
+                    autocomplete="name"
+                    [class.invalid]="form.controls.name.invalid && form.controls.name.touched"
+                  />
+                  <label class="field-label" [for]="colorway.id + '-email'">Email</label>
+                  <input
+                    [id]="colorway.id + '-email'"
+                    type="email"
+                    formControlName="email"
+                    autocomplete="email"
+                    [class.invalid]="form.controls.email.invalid && form.controls.email.touched"
+                  />
+                  @if (submitError()) {
+                    <p class="error-text">{{ submitError() }}</p>
+                  }
+                  <div class="form-actions">
+                    <button type="submit" class="primary-btn" [disabled]="submitting()">
+                      {{ submitting() ? 'Reserving…' : 'Confirm reservation' }}
+                    </button>
+                    <button type="button" class="link-btn" (click)="closeReserve()">Cancel</button>
+                  </div>
+                </form>
+              }
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,35 @@
+<section id="dingboche" class="section software">
+  <div class="section-head" appReveal>
+    <span class="eyebrow"><span class="dash"></span>Software</span>
+    <h2 class="os-name">Lokta OS</h2>
+    <p class="os-intro">
+      <strong>Lokta</strong> is the handmade bark-pulp paper Nepali monasteries and land offices have used for eight
+      hundred years — it shrugs off insects and monsoon damp long after wood-pulp paper has gone to dust. The bet
+      with the software: it should age like that, not like a browser cache. Five pillars, one for each colour strung
+      across every pass in the country.
+    </p>
+  </div>
+
+  @if (loading()) {
+    <p class="mono state-note">Loading Lokta OS pillars…</p>
+  } @else if (loadError()) {
+    <p class="mono state-note">Couldn't reach the HIMAL API — is the backend running?</p>
+  } @else {
+    <div class="pillars" appReveal>
+      @for (pillar of pillars(); track pillar.id) {
+        <div class="pillar">
+          <span class="pillar-swatch" [attr.style]="'--c:' + pillar.color"></span>
+          <div class="pillar-name">
+            {{ pillar.name }}
+            <span class="el">{{ pillar.element }}</span>
+          </div>
+          <ul class="pillar-feats">
+            @for (feature of pillar.features; track feature) {
+              <li>{{ feature }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  }
+</section>

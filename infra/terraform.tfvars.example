@@ -1,0 +1,3 @@
+aws_region             = "ap-south-1"
+docdb_master_username  = "himal_admin"
+docdb_master_password  = "change-me-to-something-long-and-random"

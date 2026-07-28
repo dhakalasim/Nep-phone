@@ -1,0 +1,38 @@
+<section id="lukla" class="section design-lang">
+  <div class="section-head" appReveal>
+    <span class="eyebrow"><span class="dash"></span>Design language</span>
+    <h2>Nothing here is a mood board. It's inventory.</h2>
+    <p>Every HIMAL detail traces back to something already sitting in a Nepali household — a blade, a hat, a flag folded twice.</p>
+  </div>
+  <div class="design-grid">
+    <div appReveal style="position: relative">
+      <div class="phone-back">
+        <div class="panel-weave"></div>
+        <div class="camera-housing">
+          <svg viewBox="0 0 220 140" class="khukuri-path" aria-hidden="true">
+            <path d="M10,120 C40,20 140,10 210,55 C190,90 120,130 60,132 C35,133 18,128 10,120 Z" />
+          </svg>
+          <span class="lens lens-main"></span>
+          <span class="lens lens-ultra"></span>
+          <span class="lens lens-flash"></span>
+        </div>
+        <div class="sim-pennant"></div>
+        <div class="wordmark-etched">HIMAL</div>
+        @for (callout of callouts; track callout.badge) {
+          <span class="marker" [class]="callout.markerClass">{{ callout.badge }}</span>
+        }
+      </div>
+    </div>
+    <ul class="callout-list" appReveal>
+      @for (callout of callouts; track callout.badge) {
+        <li>
+          <span class="callout-badge">{{ callout.badge }}</span>
+          <div>
+            <h3>{{ callout.title }}</h3>
+            <p>{{ callout.body }}</p>
+          </div>
+        </li>
+      }
+    </ul>
+  </div>
+</section>

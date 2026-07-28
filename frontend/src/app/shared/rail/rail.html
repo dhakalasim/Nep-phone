@@ -1,0 +1,21 @@
+<nav class="rail" aria-label="Everest Base Camp route, and page sections">
+  <div class="rail-track">
+    <div class="rail-line"></div>
+    <div class="rail-fill" [style.height.%]="fillPercent()"></div>
+    <ol>
+      @for (checkpoint of checkpoints; track checkpoint.id) {
+        <li [class.active]="activeId() === checkpoint.id">
+          <a [href]="'#' + checkpoint.id">
+            <span class="elev mono">{{ checkpoint.elevation }}</span>
+            <span class="place">{{ checkpoint.place }}</span>
+          </a>
+        </li>
+      }
+    </ol>
+  </div>
+</nav>
+
+<div class="rail-mobile">
+  <span class="dot"></span>
+  <span class="mono">{{ activeCheckpoint.elevation }} · {{ activeCheckpoint.place.toUpperCase() }}</span>
+</div>

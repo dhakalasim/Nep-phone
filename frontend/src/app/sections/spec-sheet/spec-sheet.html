@@ -1,0 +1,26 @@
+<section id="tengboche" class="section spec-sheet">
+  <div class="section-head" appReveal>
+    <span class="eyebrow"><span class="dash"></span>Spec sheet</span>
+    <h2>The numbers, for the people who scroll straight to them.</h2>
+  </div>
+
+  @if (loading()) {
+    <p class="mono state-note">Loading specs…</p>
+  } @else if (loadError()) {
+    <p class="mono state-note">Couldn't reach the HIMAL API — is the backend running?</p>
+  } @else {
+    <div class="spec-table" appReveal>
+      @for (spec of specs(); track spec.id) {
+        <div class="spec-row">
+          <div class="spec-key">{{ spec.key }}</div>
+          <div class="spec-val">
+            {{ spec.value }}
+            @if (spec.note) {
+              <span class="soft">({{ spec.note }})</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</section>
